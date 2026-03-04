@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration Form</title>
+
+    <script>
+        function showOtherHobby() {
+            var chk = document.getElementById("otherHobby");
+            var txt = document.getElementById("otherText");
+            txt.style.display = chk.checked ? "inline" : "none";
+            if (!chk.checked) txt.value = "";
+        }
+
+        /* Mobile Validation */
+        function validateMobile() {
+            var mobileInput = document.getElementById("mobile");
+            var mobile = mobileInput.value.replace(/[^0-9]/g, "");
+            var error = document.getElementById("mobileError");
+
+            mobileInput.value = mobile;
+
+            if (mobile.length > 10) {
+                mobileInput.value = mobile.substring(0, 10);
+                error.innerHTML = "Mobile number must be exactly 10 digits";
+                return false;
+            }
+
+            if (mobile.length > 0 && !/^[6-9]/.test(mobile)) {
+                error.innerHTML = "Mobile number must start with 6–9";
+                return false;
+            }
+
+            error.innerHTML = "";
+            return true;
+        }
+
+        /* Password Validation */
+        function validatePassword() {
+            var passInput = document.getElementById("password");
+            var password = passInput.value;
+            var error = document.getElementById("passwordError");
+
+            if (password.length > 8) {
+                passInput.value = password.substring(0, 8);
+                return false;
+            }
+
+            var digitCount = password.replace(/[^0-9]/g, "").length;
+            var messages = [];
+
+            if (password.length < 8)
+                messages.push("• Password must be exactly 8 characters");
+
+            if (digitCount < 2)
+                messages.push("• Must contain at least 2 digits");
+
+            if (messages.length > 0) {
+                error.innerHTML = messages.join("<br>");
+                return false;
+            }
+
+            error.innerHTML = "";
+            return true;
+        }
+
+        /* DOB Validation */
+        function validateDOB() {
+            var dob = document.getElementById("dob").value;
+            var error = document.getElementById("dobError");
+
+            if (dob === "") {
+                error.innerHTML = "Please select Date of Birth";
+                return false;
+            }
+
+            var date = new Date(dob);
+            var parts = dob.split("-");
+
+            if (date.getFullYear() != parts[0] ||
+                date.getMonth() + 1 != parts[1] ||
+                date.getDate() != parts[2]) {
+                error.innerHTML = "Invalid Date of Birth";
+                return false;
+            }
+
+            error.innerHTML = "";
+            return true;
+        }
+
+        /* Submit Form */
+        function submitForm() {
+            if (validateMobile() && validatePassword() && validateDOB()) {
+                document.getElementById("formDiv").style.display = "none";
+                document.getElementById("successDiv").style.display = "block";
+            }
+            return false;
+        }
+
+        /* Go Back */
+        function goBack() {
+            document.getElementById("successDiv").style.display = "none";
+            document.getElementById("formDiv").style.display = "block";
+        }
+    </script>
+</head>
+
+<body>
+
+<div id="formDiv">
+
+<h2 align="center">User Registration Form</h2>
+
+<form onsubmit="return submitForm()">
+<table align="center" cellpadding="8">
+
+<tr>
+    <td>Username</td>
+    <td><input type="text" required></td>
+</tr>
+
+<tr>
+    <td>Mobile Number</td>
+    <td>
+        <input type="text" id="mobile" oninput="validateMobile()" required>
+        <br><span id="mobileError" style="color:red;"></span>
+    </td>
+</tr>
+
+<tr>
+    <td>Email</td>
+    <td><input type="email" required></td>
+</tr>
+
+<tr>
+    <td>Password</td>
+    <td>
+        <input type="password" id="password" oninput="validatePassword()" required>
+        <br><span id="passwordError" style="color:red;"></span>
+    </td>
+</tr>
+
+<tr>
+    <td>Address</td>
+    <td><textarea></textarea></td>
+</tr>
+
+<tr>
+    <td>City</td>
+    <td>
+        <select>
+            <option>Pune</option>
+            <option>Mumbai</option>
+            <option>Nashik</option>
+            <option>Nagpur</option>
+        </select>
+    </td>
+</tr>
+
+<tr>
+    <td>Hobbies</td>
+    <td>
+        <input type="checkbox"> Reading
+        <input type="checkbox"> Music
+        <input type="checkbox"> Sports
+        <input type="checkbox" id="otherHobby" onclick="showOtherHobby()"> Other
+        <input type="text" id="otherText" placeholder="Enter other hobby" style="display:none;">
+    </td>
+</tr>
+
+<tr>
+    <td>Gender</td>
+    <td>
+        <input type="radio" name="gender"> Male
+        <input type="radio" name="gender"> Female
+        <input type="radio" name="gender"> Other
+    </td>
+</tr>
+
+<tr>
+    <td>Date of Birth</td>
+    <td>
+        <input type="date" id="dob" oninput="validateDOB()" required>
+        <br><span id="dobError" style="color:red;"></span>
+    </td>
+</tr>
+
+<tr>
+    <td></td>
+    <td>
+        <input type="submit" value="Register">
+        <input type="reset" value="Clear">
+    </td>
+</tr>
+
+</table>
+</form>
+</div>
+
+<!-- SUCCESS MESSAGE -->
+<div id="successDiv" style="display:none; text-align:center;">
+    <h1 style="color:green;">🎉 Registration Successful 🎉</h1>
+    <p>Your details have been submitted successfully.</p>
+    <button onclick="goBack()">⬅ Go Back</button>
+</div>
+
+</body>
+</html>
